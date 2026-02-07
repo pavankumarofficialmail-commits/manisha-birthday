@@ -1,0 +1,235 @@
+/* ================================
+   GLOBAL RESET & BASE
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at top,
+    #ffe6ef 0%,
+    #fff1f6 35%,
+    #ffe0eb 70%,
+    #ffd6e6 100%
+  );
+  animation: bgFloat 18s ease infinite;
+}
+
+@keyframes bgFloat {
+  0% { background-position: 50% 0%; }
+  50% { background-position: 50% 100%; }
+  100% { background-position: 50% 0%; }
+}
+
+/* Soft premium particles */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255,105,180,0.15) 1px, transparent 1px);
+  background-size: 80px 80px;
+  animation: particleDrift 28s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes particleDrift {
+  from { background-position: 0 0; }
+  to { background-position: 0 -1200px; }
+}
+
+/* ================================
+   APP & PAGE STRUCTURE
+================================ */
+.app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease;
+}
+
+.page.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ================================
+   HERO — SINGLE CENTER COLUMN
+================================ */
+.hero {
+  width: 100%;
+  max-width: 860px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* TITLE */
+#heroTitle {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #222;
+  margin-bottom: 14px;
+  animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  from { text-shadow: 0 0 10px rgba(255,105,180,0.2); }
+  to   { text-shadow: 0 0 26px rgba(255,105,180,0.45); }
+}
+
+.highlight {
+  background: linear-gradient(45deg, #ff2d75, #ff7aa8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-left: 6px;
+}
+
+/* SUBTITLE — FIXED (NO PLACEHOLDER) */
+.hero-subtitle {
+  max-width: 720px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #444;
+  font-style: italic;
+  margin-bottom: 26px;
+}
+
+/* BIRTHDAY LINE */
+.hero-divider {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(45deg, #ff2d75, #f08ab3, #ff7aa2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 14px;
+}
+
+/* SURPRISE TEXT */
+.hero-surprise {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #b5179e;
+  margin-bottom: 6px;
+}
+
+.hero-hint {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 28px;
+}
+
+/* ================================
+   CTA BUTTON
+================================ */
+.celebrate-btn,
+#surpriseBtn {
+  padding: 14px 48px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #ff2d75, #ff86b2);
+  box-shadow: 0 22px 60px rgba(255, 45, 117, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.celebrate-btn:hover,
+#surpriseBtn:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 30px 80px rgba(255, 45, 117, 0.45);
+}
+
+.celebrate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ================================
+   NAV / FINAL
+================================ */
+.back-btn {
+  position: fixed;
+  top: 80px;
+  left: 20px;
+  background: rgba(255,255,255,0.9);
+  border: 2px solid #ff2d75;
+  color: #ff2d75;
+  padding: 8px 18px;
+  border-radius: 22px;
+}
+
+.page-nav-btn {
+  margin-top: 18px;
+  padding: 12px 32px;
+  border-radius: 26px;
+}
+
+.final {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.final-message {
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: linear-gradient(45deg, #ff2d75, #ff86b2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.final-subtitle {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 6px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 600px) {
+  .hero {
+    padding: 28px 16px;
+  }
+
+  #heroTitle {
+    font-size: 2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .celebrate-btn {
+    font-size: 1.05rem;
+    padding: 12px 36px;
+  }
+}
